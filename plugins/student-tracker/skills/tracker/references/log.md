@@ -43,7 +43,7 @@ After the answer, record the original message as the Entry, plus the answer only
 - `talk`: one-on-one ("דיברתי עם", "שיחה עם", "ישבתי עם"); `topics`: a few short Hebrew words.
 - `test`: a Test (תרץ) result or how it went.
 - `code-review`: סקד, or a Test's review (סורסים).
-- `project-observation`: work in a Project (ODT, Interpreter, האקתון, Padens, יום בחיי, שת"פ השלמה טכנולוגית, פרויקט מסכם).
+- `project-observation`: work in a Project (ODT, Interpreter, האקתון, Padens, יום בחיי, פרויקט מסכם).
 - `self-assessment`: their form (רמ"ת); a per-Test verdict goes in that `test`'s `self`.
 - `improve-keep`: שיפור / שימור points.
 - `goal` (an aspiration: "מעוניינת בפיקוד"); `background` (prior experience, origin); `note` (anything else).

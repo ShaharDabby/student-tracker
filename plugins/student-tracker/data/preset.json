@@ -48,7 +48,6 @@
     { "id": "hackathon", "subject": "character", "name": "האקתון", "aliases": ["Hackathon"] },
     { "id": "padens", "subject": "backend", "name": "Padens", "team": "צוותים של 2–4", "about": "מערכת בנק", "aliases": ["פאדנס", "Paden's Bank"] },
     { "id": "day-in-life", "subject": "character", "name": "יום בחיי", "aliases": ["יום בחיי תוכניתן"] },
-    { "id": "tech-coop", "subject": "software-eng", "name": "שת\"פ השלמה טכנולוגית", "aliases": ["השלמה טכנולוגית"] },
     { "id": "de-final", "subject": "data-processing", "name": "פרויקט מסכם", "team": "צוותים", "about": "פרויקט מסכם של שבוע בעולם התוכן של MZ, בתחום ה-DE", "aliases": ["פרויקט הסיכום", "מסכם"] }
   ],
   "schedule": [

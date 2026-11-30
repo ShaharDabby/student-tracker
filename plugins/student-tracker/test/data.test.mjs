@@ -41,7 +41,7 @@ test('the Course preset lists the reference Subjects in order and its Tests by c
   assert.equal(preset.tests.length, 23);
   const fov = preset.tests.find((t) => t.name === 'FOV');
   assert.deepEqual([fov.subject, fov.number, fov.aliases], ['tabi', '4', ['פוב']]);
-  assert.deepEqual(preset.projects.map((p) => p.name), ['ODT', 'Interpreter', 'האקתון', 'Padens', 'יום בחיי', 'שת"פ השלמה טכנולוגית', 'פרויקט מסכם']);
+  assert.deepEqual(preset.projects.map((p) => p.name), ['ODT', 'Interpreter', 'האקתון', 'Padens', 'יום בחיי', 'פרויקט מסכם']);
 });
 
 test('every Test, Project and Schedule week points at a Subject or Project that exists', () => {
