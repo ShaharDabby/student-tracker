@@ -227,7 +227,7 @@ test('addProject adds a Project under a Subject; setWeek replaces one week of th
 
   store.updateCycle({ setWeek: { week: 6, subjects: ['oop'], projects: ['chess'] } });
   assert.deepEqual(presetOf(store).schedule.find((w) => w.week === 6), { week: 6, subjects: ['oop'], projects: ['chess'] });
-  assert.equal(presetOf(store).schedule.length, 21);
+  assert.equal(presetOf(store).schedule.length, 22);
   assert.throws(() => store.updateCycle({ setWeek: { week: 0, subjects: ['oop'] } }), /week/);
   assert.throws(() => store.updateCycle({ setWeek: { week: 7, subjects: ['zoo'] } }), /unknown Subject "zoo"/);
   assert.throws(() => store.updateCycle({ setWeek: { week: 7, subjects: ['oop'], projects: ['zoo'] } }), /unknown project "zoo"/);
@@ -247,10 +247,10 @@ test('removeProject takes a Project, by name or alias, out of the catalog and th
 
 test('removeWeek drops one week of the Schedule, so a shorter course ends earlier', () => {
   const { store } = setUp();
-  const preset = store.updateCycle({ removeWeek: { week: 21 } });
-  assert.equal(preset.schedule.length, 20);
-  assert.equal(preset.schedule.at(-1).week, 20);
-  assert.throws(() => store.updateCycle({ removeWeek: { week: 21 } }), /no week 21/);
+  const preset = store.updateCycle({ removeWeek: { week: 22 } });
+  assert.equal(preset.schedule.length, 21);
+  assert.equal(preset.schedule.at(-1).week, 21);
+  assert.throws(() => store.updateCycle({ removeWeek: { week: 22 } }), /no week 22/);
   assert.throws(() => store.updateCycle({ removeWeek: { week: 5 } }), /only the last week/);
 });
 

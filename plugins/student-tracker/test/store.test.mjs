@@ -270,7 +270,7 @@ test('setup gives the Cycle its own copy of the shipped Course preset', () => {
   setUp(store);
   const { preset } = store.readCycle();
   assert.equal(preset.tests.find((t) => t.aliases.includes('פוב')).name, 'FOV');
-  assert.equal(preset.schedule.length, 21);
+  assert.equal(preset.schedule.length, 22);
 });
 
 const FOV = 'נועה עברה את פוב, היא אמרה שהיא חשבה שלא תעבור';
@@ -400,5 +400,5 @@ test('adding a Test whose name or alias is already taken, or under an unknown Su
   assert.throws(() => store.updateCycle({ addTest: { name: 'פוב', subject: 'tabi' } }), /FOV/);
   assert.throws(() => store.updateCycle({ addTest: { name: 'Crocodile', subject: 'zoo' } }), /Subject/);
   assert.throws(() => store.updateCycle({ renameCycle: 'x' }), /addTest/);
-  assert.equal(store.readCycle().preset.tests.length, 22);
+  assert.equal(store.readCycle().preset.tests.length, 23);
 });
