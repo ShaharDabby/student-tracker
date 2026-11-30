@@ -35,12 +35,12 @@ const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 
 test('the Course preset lists the reference Subjects in order and its Tests by canonical name', () => {
   assert.deepEqual(preset.subjects.map((s) => s.name), [
-    'שקי חול', 'תכנות בסיסי', 'OOP', 'DB', 'Deployment', 'Frontend', 'Backend', 'Express', 'JS ו-TS', 'React',
+    'שקי חול', 'תכנות בסיסי', 'OOP', 'DB', 'Deployment', 'Frontend', 'Backend', 'Express', 'JS ו-TS', 'Data Modeling', 'Data Processing & Orchestration',
   ]);
-  assert.equal(preset.tests.length, 21);
+  assert.equal(preset.tests.length, 22);
   const fov = preset.tests.find((t) => t.name === 'FOV');
   assert.deepEqual([fov.subject, fov.number, fov.aliases], ['tabi', '4', ['פוב']]);
-  assert.deepEqual(preset.projects.map((p) => p.name), ['Interpreter', 'Padens', 'MZ']);
+  assert.deepEqual(preset.projects.map((p) => p.name), ['ODT', 'Interpreter', 'האקתון', 'Padens', 'יום בחיי', 'פרויקט מסכם']);
 });
 
 test('every Test, Project and Schedule week points at a Subject or Project that exists', () => {

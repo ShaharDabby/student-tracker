@@ -235,11 +235,11 @@ test('addProject adds a Project under a Subject; setWeek replaces one week of th
 
 test('removeProject takes a Project, by name or alias, out of the catalog and the Schedule; one with a team stays', () => {
   const { store, id } = setUp();
-  const preset = store.updateCycle({ removeProject: { project: 'מז' } });
-  assert.equal(preset.projects.some((p) => p.id === 'mz'), false);
-  assert.equal(preset.schedule.some((w) => w.projects?.includes('mz')), false);
+  const preset = store.updateCycle({ removeProject: { project: 'מסכם' } });
+  assert.equal(preset.projects.some((p) => p.id === 'de-final'), false);
+  assert.equal(preset.schedule.some((w) => w.projects?.includes('de-final')), false);
   assert.ok(preset.schedule.every((w) => !w.projects || w.projects.length), 'a week left with no Project drops the list');
-  assert.throws(() => store.updateCycle({ removeProject: { project: 'MZ' } }), /no Project "MZ"/);
+  assert.throws(() => store.updateCycle({ removeProject: { project: 'פרויקט מסכם' } }), /no Project "פרויקט מסכם"/);
 
   store.updateCycle({ setTeam: { project: 'padens', name: 'בנק א', members: [id['נועה']] } });
   assert.throws(() => store.updateCycle({ removeProject: { project: 'Padens' } }), /team "בנק א"/);
@@ -276,7 +276,7 @@ test('setTeam with an id replaces that team; a Trainee is in one team per Projec
   const { store, id } = setUp(['נועה', 'דני', 'מאיה']);
   const team = store.updateCycle({ setTeam: { project: 'padens', name: 'בנק א', members: [id['נועה'], id['דני']] } });
   assert.throws(() => store.updateCycle({ setTeam: { project: 'padens', name: 'בנק ב', members: [id['דני'], id['מאיה']] } }), /דני is already in "בנק א"/);
-  store.updateCycle({ setTeam: { project: 'mz', name: 'מז 1', members: [id['דני'], id['מאיה']] } });
+  store.updateCycle({ setTeam: { project: 'de-final', name: 'מסכם 1', members: [id['דני'], id['מאיה']] } });
 
   const moved = store.updateCycle({ setTeam: { id: team.id, project: 'padens', name: 'בנק א', members: [id['נועה'], id['מאיה']] } });
   assert.equal(moved.id, team.id);

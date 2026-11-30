@@ -311,7 +311,7 @@ test('update-cycle edits the preset, Skills and Project teams, one change per ca
   ok('remove-test: Atom\n');
   ok('add-project: Chess\nsubject: oop\nalias: שחמט\n');
   ok('week: 6\nsubjects: oop, db\nprojects: chess\n');
-  ok('remove-project: מז\n');
+  ok('remove-project: מסכם\n');
   ok('remove-week: 21\n');
   const { skill } = ok('add-skill: ניהול זמן\ngroup: impl\n');
   ok('archive-skill: impl.web-search\n');
@@ -324,7 +324,7 @@ test('update-cycle edits the preset, Skills and Project teams, one change per ca
   assert.deepEqual([fov.name, fov.number], ['FOV2', '6']);
   assert.equal(cycle.preset.tests.some((t) => t.name === 'Atom'), false);
   assert.deepEqual(cycle.preset.schedule.find((w) => w.week === 6), { week: 6, subjects: ['oop', 'db'], projects: ['chess'] });
-  assert.equal(cycle.preset.projects.some((p) => p.id === 'mz'), false);
+  assert.equal(cycle.preset.projects.some((p) => p.id === 'de-final'), false);
   assert.equal(cycle.preset.schedule.length, 20);
   assert.ok(cycle.skills.groups.find((g) => g.id === 'impl').skills.some((s) => s.id === skill.id));
   assert.deepEqual(cycle.teams.map((t) => t.members), [[noa.id]]);

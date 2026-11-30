@@ -400,5 +400,5 @@ test('adding a Test whose name or alias is already taken, or under an unknown Su
   assert.throws(() => store.updateCycle({ addTest: { name: 'פוב', subject: 'tabi' } }), /FOV/);
   assert.throws(() => store.updateCycle({ addTest: { name: 'Crocodile', subject: 'zoo' } }), /Subject/);
   assert.throws(() => store.updateCycle({ renameCycle: 'x' }), /addTest/);
-  assert.equal(store.readCycle().preset.tests.length, 21);
+  assert.equal(store.readCycle().preset.tests.length, 22);
 });

@@ -1,6 +1,6 @@
 # student-tracker
 
-A Claude Code plugin for Commanders in the Fullstack Course family. You write about your Trainees in Hebrew chat, the way you already talk ("דיברתי היום עם נועה…"), and the agent keeps the record: who you last had a Talk with, Evidence and Assessments per Skill, Follow-ups, improve/keep items, and Advice for the next Talk. A private dashboard page on claude.ai shows Talk circles (green → red by days since the last Talk), a window per Trainee and a full Trainee file. Away from Claude Code (on your phone), its + button saves an update as a draft, typed or dictated; the next time you write to the agent it offers to record the drafts.
+A Claude Code plugin for Commanders in the Fullstack Course family. This fork ships a Data Engineer Course preset. You write about your Trainees in Hebrew chat, the way you already talk ("דיברתי היום עם נועה…"), and the agent keeps the record: who you last had a Talk with, Evidence and Assessments per Skill, Follow-ups, improve/keep items, and Advice for the next Talk. A private dashboard page on claude.ai shows Talk circles (green → red by days since the last Talk), a window per Trainee and a full Trainee file. Away from Claude Code (on your phone), its + button saves an update as a draft, typed or dictated; the next time you write to the agent it offers to record the drafts.
 
 The plugin speaks Hebrew only: setup, replies and the dashboard are all in Hebrew.
 
@@ -25,7 +25,7 @@ You need all of these. Setup checks the claude.ai ones before it asks you anythi
 In Claude Code:
 
 ```
-/plugin marketplace add RayMand1234/student-tracker
+/plugin marketplace add ShaharDabby/student-tracker
 /plugin install student-tracker@student-tracker
 ```
 
@@ -35,7 +35,7 @@ Choose **Install for you (user scope)**. If Claude Code says so, run `/reload-pl
 /student-tracker:setup
 ```
 
-Setup asks one batched question in Hebrew. Only your name and the Cycle's name are required; everything else has a default (role, Talk target of 10 days with yellow at 10 and red at 14, start date today, the shipped Fullstack Course preset). It shows a summary ("זה מה שאקים — לאשר?"), and after you confirm it creates the Cycle's private dashboard page ("מעקב חניכים · <Cycle>"), pinned in your claude.ai sidebar.
+Setup asks one batched question in Hebrew. Only your name and the Cycle's name are required; everything else has a default (role, Talk target of 10 days with yellow at 10 and red at 14, start date today, the shipped Data Engineer Course preset). It shows a summary ("זה מה שאקים — לאשר?"), and after you confirm it creates the Cycle's private dashboard page ("מעקב חניכים · <Cycle>"), pinned in your claude.ai sidebar.
 
 Claude Code asks your permission once to publish the page, and may ask again the first time in a session that the agent writes to the page's database.
 
@@ -109,7 +109,7 @@ Porting to another agent means replacing that layer, mainly with a new storage b
 - `.claude-plugin/marketplace.json` — the marketplace (one plugin, relative path).
 - `plugins/student-tracker/` — the plugin:
   - `skills/` — `setup`, `tracker` (handles all free text; one reference file per capability) and the `brief`, `status`, `dashboard`, `research`, `mind` shortcuts.
-  - `data/` — the Skill framework, the Fullstack Course preset and the base Playbook.
+  - `data/` — the Skill framework, the Data Engineer Course preset and the base Playbook.
   - `dashboard/` — the page (`page.html` + `derive.mjs`, built into `index.html`).
   - `lib/`, `bin/` — a local JSON backend used only by tests and evals.
   - `test/`, `evals/` — unit tests and model evals.
