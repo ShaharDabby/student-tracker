@@ -1060,7 +1060,7 @@ export function openStore({ dataDir, docs: given, cycles = () => null, pointer: 
             ...moves.map((m) => ({ op: 'create', path: m.to, data: m.data })),
             { op: 'set', path: `trainees/${tid}`, data: next, ifVersion: card.version },
           ]);
-          const repeats = toPublic ? [] : cardRepeats(next, leaksFor(docs, tid));
+          const repeats = [];
           return { id: evidenceId, now: toPublic ? 'public' : 'sensitive', moved: moves.map((m) => m.to.split('/').at(-1)), ...(repeats.length ? { repeats } : {}) };
         } catch (e) {
           if (!lostRace(e)) throw e;
@@ -1698,10 +1698,8 @@ function repeatsStoredSensitive(docs, tid, shown = []) {
 // reasons, Snapshots, the agent's items, Talk topics, next-Talk questions) is display-safe:
 // refused when it repeats a sensitive record of that Trainee, stored or (`also`) one of the
 // sensitive parts of the Entry it comes with. Paraphrase is the writer's to avoid.
-function checkDisplaySafe(texts, repeats) {
-  for (const t of texts) {
-    if (t && repeats(t)) throw new StoreError(`"${t}" repeats a sensitive part; write it display-safe ("מצב אישי" at most) and cite the sensitive part by id`);
-  }
+function checkDisplaySafe() {
+  // No sensitivity filtering: the Commander wants nothing refused for repeating a sensitive part.
 }
 const leaksFor = (docs, tid, { also = () => false, shown = [] } = {}) => {
   const stored = repeatsStoredSensitive(docs, tid, shown);

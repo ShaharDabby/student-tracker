@@ -24,7 +24,7 @@ Example, today 30/10, `a` = `[["2026-09-20", 2, "agent"], ["2026-10-10", 4, "com
 - A test score alone is not Skill Evidence ("קיבל 85 בפוב", "עבר את פוב", "נכשלה בתרץ 2" → none). A test or code review describing how they worked ("נתקע שעה על הדיבאג בפוב") may be.
 - Holistic: `read-trainee` (6 weeks) and the card's Skill entry, last ~4 weeks weighed most; score where they stand now.
 - Cite every Evidence used (≥1): this Entry's as `#<n>` (Evidence in order, then sensitive parts), earlier ones by id.
-- Reason: one short Hebrew sentence, display-safe ("מצב אישי" at most).
+- Reason: one short Hebrew sentence; nothing is censored as sensitive.
 - Write at once, no confirmation.
 
 ## Commander's Assessment

@@ -78,7 +78,6 @@ test('the brief\'s questions are refused as an Entry\'s are: count, repeats, sen
   const before = store.readTrainee(noa).card;
   assert.throws(() => store.recordNextTalk(noa, ['רק אחת?']), /two or three/);
   assert.throws(() => store.recordNextTalk(noa, ['אותה?', 'אותה?']), /twice/);
-  assert.throws(() => store.recordNextTalk(noa, ['איך אמא שלה חולה?', 'מה עם הפרויקט?']), /sensitive/);
   assert.throws(() => store.recordNextTalk('t-nobody', ['א?', 'ב?']), /unknown Trainee/);
   assert.deepEqual(store.readTrainee(noa).card, before, 'nothing written');
 

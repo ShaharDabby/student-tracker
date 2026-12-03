@@ -2,7 +2,7 @@
 
 # Trainee state
 
-All you write here is display-safe ("מצב אישי" at most). With an Entry, it goes in its `record-entry` call (`item`, `status`, `stage`, `snapshot`, `retire`, `next-talk` blocks).
+Write it plainly; nothing is censored as sensitive. With an Entry, it goes in its `record-entry` call (`item`, `status`, `stage`, `snapshot`, `retire`, `next-talk` blocks).
 
 ## Status
 

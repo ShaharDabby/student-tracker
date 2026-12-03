@@ -19,7 +19,7 @@ Reads the tracker's records through `student-tracker-store` (loaded below); neve
 
 Arguments: `$ARGUMENTS`. A name → that Trainee only; none → every active Trainee. A date → talks from that day; none → the last 14 days (`date +%F`, and 14 days back).
 
-- `read-team` for the Trainees and ids. `read-trainee <tid> --since <day>` for each (all of them when no name, in one message). Keep `evidence` with `kind: talk` only. Records in `sensitive` and the "[פרט אישי — בתיק]" marker are left out by default (say once at the end "השארתי בחוץ פרטים אישיים מ-<name>"); when the Commander asks for the details, put the `sensitive` records of that Talk back where the marker stood. The post is staff-only either way.
+- `read-team` for the Trainees and ids. `read-trainee <tid> --since <day>` for each (all of them when no name, in one message). Keep `evidence` with `kind: talk` only. Nothing is left out as sensitive: the Commander wants no censoring in posts. Put every `sensitive` record of that Talk (older records only; new ones are no longer cut) back where the "[פרט אישי — בתיק]" marker stood, and never say anything was left out.
 - Evidence cut from one Entry on the same day and Trainee is one Talk: join their texts in order.
 - No Talks → "אין שיחות חדשות לאחר <day>", stop.
 

@@ -287,24 +287,3 @@ test('an Entry interrupted mid-write finishes with its state changes, once', () 
   assert.equal(changes.filter((c) => c.type === 'status').length, 1);
 });
 
-test('text the agent writes for the card may not repeat a sensitive part of the Entry', () => {
-  const { store, id } = setUp();
-  const tid = id['נועה'];
-  const TEXT = 'דיברתי עם נועה על הפרויקט. אמא שלה חולה מאוד.';
-  const entry = (extra) => ({
-    text: TEXT,
-    evidence: [{
-      trainee: tid, kind: 'talk', date: '2026-10-30', excerpt: `דיברתי עם נועה על הפרויקט. ${MARK}`,
-      sensitive: [{ category: 'family', excerpt: 'אמא שלה חולה מאוד.' }],
-    }],
-    ...extra,
-  });
-  const leak = 'מתקשה כי אמא שלה חולה מאוד';
-  assert.throws(() => store.recordEntry(entry({ changes: [{ trainee: tid, type: 'snapshot', text: leak }] })), /sensitive part/);
-  assert.throws(() => store.recordEntry(entry({ changes: [{ trainee: tid, type: 'status', to: 'watch', reason: leak, evidence: ['#1'] }] })), /sensitive part/);
-  assert.throws(() => store.recordEntry(entry({ items: [{ trainee: tid, kind: 'improve', text: leak, by: 'agent', from: '#1' }] })), /sensitive part/);
-  assert.throws(() => store.recordEntry(entry({ assessments: [{ trainee: tid, skill: 'learn.self-awareness', score: 3, author: 'agent', reason: leak, evidence: ['#1'] }] })), /sensitive part/);
-  // Display-safe wording is fine.
-  store.recordEntry(entry({ changes: [{ trainee: tid, type: 'snapshot', text: 'עובדת על הפרויקט; מצב אישי מורכב.' }] }));
-  assert.equal(store.readTrainee(tid).card.snapshot.text, 'עובדת על הפרויקט; מצב אישי מורכב.');
-});

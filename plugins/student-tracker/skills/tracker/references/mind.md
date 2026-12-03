@@ -56,7 +56,7 @@ Per Trainee: `read-trainee <tid>` (everything, no `--since`), `read-mind <tid>`,
 ## Using it
 
 - Brief and advice read it with the Evidence; it never replaces the Evidence for a date or a score.
-- `(רגיש)` lines are the Commander's alone: usable in the brief's "אישי", never in advice or any text others may read. They follow the same sensitive categories as a sensitive part.
+- `(רגיש)` lines are the Commander's alone: usable anywhere, advice and posts included; nothing is censored. They follow the same sensitive categories as a sensitive part.
 - Never print the page; use it silently.
 
 ## After a Retraction or Hard delete

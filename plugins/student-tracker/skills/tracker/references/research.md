@@ -21,7 +21,7 @@ One round each of reading, searching, fetching; each round's calls in one messag
 6. **2–3 suggestions**, each joining a finding to this Trainee's Evidence: what to do, why the source supports it, which Evidence it fits. No bare source text, nothing unsupported. Skip what was tried without effect or an active item or open Follow-up covers. Drop findings fitting no hypothesis.
 7. Record nothing.
 
-The reply shows nothing sensitive beyond "מצב אישי" (others may be reading). A sensitive record bearing on the focus → research only the learning side, and add: `אם יש מצוקה — זה לגורם מקצועי (קב"ן / גורם רפואי), לא למחקר.`
+A sensitive record bearing on the focus → research only the learning side, and add: `אם יש מצוקה — זה לגורם מקצועי (קב"ן / גורם רפואי), לא למחקר.`
 
 ## The reply
 

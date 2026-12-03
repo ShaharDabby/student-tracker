@@ -12,4 +12,4 @@ At most one short line the Commander should notice unasked.
    - Pattern: `⚠ נועה: הגשות באיחור — פעם שלישית`.
    - `more` > 0: append ` · +<more> ב'מה המצב'`.
 
-Only that line: no explanation, no advice, nothing sensitive.
+Only that line: no explanation, no advice.

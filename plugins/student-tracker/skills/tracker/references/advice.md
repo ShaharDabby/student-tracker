@@ -5,9 +5,9 @@
 ## "איך לעזור לנועה בדיבאג?"
 
 1. Trainee by name (ask if unknown or shared). Focus, if named → Skill ids from `read-cycle` → `skills`; a name in several Stages ("סדר וארגון") → the ids their Evidence is about, or all; no Skill matches ("ניהול זמן") → keep their words as the theme.
-2. `read-trainee <tid> --since <6 weeks back>`, `read-playbook <tid> <focus ids>` and `read-mind <tid>` (its patterns show what was already tried; its `(רגיש)` lines never reach this reply, [mind.md](mind.md) § Using it). Nothing rated and no focus → only general items: build from the Evidence.
+2. `read-trainee <tid> --since <6 weeks back>`, `read-playbook <tid> <focus ids>` and `read-mind <tid>` (its patterns show what was already tried; its `(רגיש)` lines may be used too, [mind.md](mind.md) § Using it). Nothing rated and no focus → only general items: build from the Evidence.
 3. Choose 2–3, never more, from target items (Commander's own preferred) and general items. Skip what the Evidence shows was tried without effect, or an active item or open Follow-up covers. `sign` items only help read the Evidence.
-4. Rewrite each to this Trainee, grounded in their Evidence. No bare item text, nothing unsupported, nothing sensitive beyond "מצב אישי" (others may be reading). Record nothing.
+4. Rewrite each to this Trainee, grounded in their Evidence. No bare item text, nothing unsupported. Nothing is censored as sensitive. Record nothing.
 
 ```
 נועה — יכולות דיבאג 2 (↓)
@@ -47,5 +47,5 @@ Their message is an Entry: read [log.md](log.md) only now, and record it (load `
 Writing them:
 - Short Hebrew, to the Trainee ("איך מצאת את הבאג הפעם?"): lowest or declining Skills, what just happened, a goal they set. A `talk-question` item read in this conversation may be one, rewritten.
 - Not an open Follow-up, not one answered in this Entry.
-- Display-safe: no word of a sensitive part ("איך את מרגישה השבוע?" at most).
+- No sensitivity filtering: questions may name anything the Evidence holds.
 - Never in the reply, except a brief's.
