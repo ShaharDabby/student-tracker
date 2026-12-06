@@ -192,7 +192,7 @@ test('items are refused when the Commander\'s are not word-for-word or the kind 
   assert.throws(() => store.recordEntry(retire({ by: 'commander' })), /not an active improve\/keep item/);
 });
 
-test('an item taken from a sensitive part is kept with it and shows on the card as the marker', () => {
+test('an item taken from a sensitive part is kept with it and shows on the card in full', () => {
   const { store, id } = setUp();
   const tid = id['נועה'];
   const TEXT = 'דיברתי עם נועה. היא לא ישנה בגלל המצב בבית, לשמור על קשר עם ההורים.';
@@ -205,10 +205,9 @@ test('an item taken from a sensitive part is kept with it and shows on the card 
     items: [{ trainee: tid, kind: 'keep', text: 'לשמור על קשר עם ההורים', by: 'commander', from: '#2' }],
   });
   const { card, items, sensitive } = store.readTrainee(tid);
-  assert.deepEqual(card.items, [{ id: `${r.entry}-3`, kind: 'keep', text: MARK, by: 'commander', date: '2026-10-30' }]);
+  assert.deepEqual(card.items, [{ id: `${r.entry}-3`, kind: 'keep', text: 'לשמור על קשר עם ההורים', by: 'commander', date: '2026-10-30' }]);
   assert.equal(items.length, 0);
   assert.equal(sensitive.find((s) => s.id === `${r.entry}-3`).record, 'item');
-  assert.ok(!JSON.stringify(store.readTeam()).includes('ההורים'));
   // A Commander item from public Evidence may not quote the sensitive part.
   assert.throws(() => store.recordEntry({
     text: TEXT,
@@ -260,7 +259,7 @@ test('flipping an Evidence moves the improve/keep items taken from it', () => {
   const moved = store.flipSensitive(`${r.entry}-1`, { category: 'other' });
   assert.deepEqual(moved.moved, [`${r.entry}-1`, `${r.entry}-2`]);
   let noa = store.readTrainee(tid);
-  assert.deepEqual([noa.items.length, noa.card.items[0].text], [0, MARK]);
+  assert.deepEqual([noa.items.length, noa.card.items[0].text], [0, 'להגיע בזמן לתרגולים']);
   assert.equal(noa.sensitive.find((s) => s.id === `${r.entry}-2`).record, 'item');
   assert.throws(() => store.flipSensitive(`${r.entry}-2`), /improve\/keep item; flip the Evidence/);
   store.flipSensitive(`${r.entry}-1`);

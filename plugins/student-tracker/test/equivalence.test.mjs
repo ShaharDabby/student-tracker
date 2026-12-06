@@ -165,6 +165,10 @@ test('an Entry citing stored Evidence, public and sensitive: Assessments, a clar
 עזרה בדיבאג
 `,
   });
+  // Nothing is hidden from the Commander: a reason may repeat the stored sensitive part.
+  assertSame(dataDir, 'record-entry', {
+    input: `--- entry\nנועה עזרה בדיבאג.\n--- evidence ${noa} note 2026-10-30\nנועה עזרה בדיבאג.\n--- assessment ${noa} impl.debugging 3 agent\n+evidence: #1\nאבא שלה בבית חולים\n`,
+  });
 });
 
 test('a stale pin: apply refuses and writes nothing; a fresh snapshot, re-plan and apply succeed', () => {

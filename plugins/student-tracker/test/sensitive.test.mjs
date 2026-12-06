@@ -66,7 +66,7 @@ test('a sensitive sentence becomes its own record in the sensitive collection; t
   assert.deepEqual(store.readTrainee(id['דני']).sensitive, []);
 });
 
-test('a Follow-up quoting a sensitive part is stored with it; the card shows only the marker, and a later Evidence closes it', () => {
+test('a Follow-up quoting a sensitive part is stored with it; the card shows its words, and a later Evidence closes it', () => {
   const { store, id } = team();
   const check = 'לבדוק שהיא הולכת לקב"ן.';
   const text = `דיברתי עם נועה. היא במצוקה גדולה בגלל המצב בבית. ${check}`;
@@ -82,8 +82,7 @@ test('a Follow-up quoting a sensitive part is stored with it; the card shows onl
   assert.deepEqual(noa.followups, [], 'not in the public Follow-ups');
   const f = noa.sensitive.find((s) => s.record === 'followup');
   assert.deepEqual([f.id, f.text, f.trainee], [followups[0], check, id['נועה']]);
-  assert.deepEqual(noa.card.followups, [{ id: followups[0], text: MARK, date: '2026-10-30' }]);
-  assert.ok(!pageView(store, id['נועה']).includes('קב"ן'));
+  assert.deepEqual(noa.card.followups, [{ id: followups[0], text: check, date: '2026-10-30' }], 'nothing is hidden from the Commander');
 
   const later = 'נועה הלכה לקב"ן אתמול, היא מרגישה יותר טוב';
   store.recordEntry({ text: later, evidence: [{ trainee: id['נועה'], kind: 'note', date: '2026-10-30', excerpt: later, closes: followups }] });
@@ -140,11 +139,38 @@ test('"זה רגיש" moves a whole public Evidence and its Follow-ups into the 
   assert.deepEqual(dani.sensitive.map((s) => [s.id, s.record, s.category ?? null]), [[eid, 'evidence', 'finances'], [fid, 'followup', null]]);
   assert.equal(dani.sensitive[0].kind, 'talk');
   assert.equal(dani.card.lastTalk, '2026-10-29', 'the date of a Talk is not sensitive');
-  assert.deepEqual(dani.card.followups, [{ id: fid, text: MARK, date: '2026-10-29' }]);
+  assert.deepEqual(dani.card.followups, [{ id: fid, text: 'לבדוק שקיבל עזרה מת"ש.', date: '2026-10-29' }]);
   assert.ok(!pageView(store, id['דני']).includes('חובות'));
 
   store.flipSensitive(eid);
   assert.deepEqual(store.readTrainee(id['דני']).evidence.map((e) => [e.id, e.excerpt]), [[eid, text]]);
+});
+
+test('"זה רגיש" names the card texts that now repeat what became sensitive, so they can be rewritten', () => {
+  // A clock a minute on per write, so the fresh Snapshot is the latest one.
+  let tick = 0;
+  const { store, id } = team(() => new Date(new Date(NOW).getTime() + 60_000 * tick++));
+  const dani = id['דני'];
+  const text = 'דיברתי עם דני, הוא סיפר שיש לו חובות כבדים בבנק.';
+  const { evidence: [eid] } = store.recordEntry({
+    text,
+    evidence: [{ trainee: dani, kind: 'talk', date: '2026-10-29', excerpt: text }],
+    changes: [
+      { trainee: dani, type: 'snapshot', text: 'יש לו חובות כבדים בבנק' },
+      { trainee: dani, type: 'nextTalk', questions: ['מה תעשה עם חובות כבדים בבנק?', 'מה עם הפרויקט?'] },
+    ],
+  });
+  const { repeats } = store.flipSensitive(eid, { category: 'finances' });
+  assert.deepEqual(repeats, [
+    { what: 'snapshot', text: 'יש לו חובות כבדים בבנק' },
+    { what: 'nextTalk', text: 'מה תעשה עם חובות כבדים בבנק?' },
+  ]);
+  store.recordNextTalk(dani, ['איך אתה מרגיש השבוע?', 'מה עם הפרויקט?']);
+  // And a fresh Snapshot now, so the dashboard stops showing it before the next update.
+  const { card } = store.recordSnapshot(dani, 'מצב אישי; מתקדם בפרויקט');
+  assert.deepEqual(card.snapshot.text, 'מצב אישי; מתקדם בפרויקט');
+  assert.equal(store.readTrainee(dani).card.snapshot.text, 'מצב אישי; מתקדם בפרויקט');
+  assert.equal('repeats' in store.flipSensitive(eid), false, 'moving out repeats nothing');
 });
 
 test('recordSnapshot refuses an unknown Trainee, an empty text, and the CLI takes one snapshot block only', () => {
@@ -194,5 +220,3 @@ test('a clarification may correct a sensitive Evidence, citing it by id', () => 
   assert.equal(store.readTrainee(id['נועה']).evidence.find((e) => e.kind === 'clarification').clarifies, sid);
 });
 
-// A sensitive detail stored by an earlier Entry never reaches a text written later for the
-// dashboard, whoever writes it and whichever operation stores it.

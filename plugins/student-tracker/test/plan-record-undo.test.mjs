@@ -106,6 +106,7 @@ test('record-next-talk and record-snapshot: the change record and card match, an
   assertSame(dataDir, 'record-next-talk', { input: `--- next-talk ${noa}\nאיך הולך עם הדיבאג?\nמה למדת השבוע?\n` });
   assertSame(dataDir, 'record-next-talk', { input: `--- next-talk t-nobody\nאיך הולך?\nמה למדת?\n`, refuses: true });
   assertSame(dataDir, 'record-snapshot', { input: `--- snapshot ${noa}\nמתקדמת יפה בדיבאג.\n` });
+  assertSame(dataDir, 'record-snapshot', { input: `--- snapshot ${noa}\nאבא שלה בבית חולים.\n` });
 });
 
 test('record-mind and read-mind: the page is stored whole, replaced on the next write, and both backends refuse alike', () => {
